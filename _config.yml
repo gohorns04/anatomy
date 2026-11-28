@@ -1,0 +1,8 @@
+# GitHub Pages(Jekyll) 설정: 앱 실행에 필요 없는 파일은 사이트로 내보내지 않는다(검색에 노출되지 않게).
+exclude:
+  - docs
+  - tools
+  - tests
+  - README.md
+  - package.json
+  - package-lock.json

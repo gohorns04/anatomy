@@ -57,3 +57,13 @@ test('info panel split into description and related parts', () => {
 test('Human Reference Atlas is credited in the about dialog', () => {
   assert.match(html, /HuBMAP CCF 3D Reference Object Library/);
 });
+
+test('page asks search engines not to index or follow links', () => {
+  assert.match(html, /<meta name="robots" content="noindex, nofollow, noarchive">/);
+});
+
+test('GitHub Pages does not publish docs, tools or tests', async () => {
+  const { readFileSync: read } = await import('node:fs');
+  const cfg = read(new URL('../_config.yml', import.meta.url), 'utf8');
+  for (const p of ['docs', 'tools', 'tests', 'README.md', 'package.json', 'package-lock.json']) assert.match(cfg, new RegExp(`- ${p.replace('.', '\\.')}`), p);
+});
